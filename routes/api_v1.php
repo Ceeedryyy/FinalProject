@@ -18,6 +18,6 @@ Route::middleware('auth:api')->group(function () {
         Route::get('me', [AuthController::class, 'me']);
         Route::post('refresh', [AuthController::class, 'refresh']);
     });
-
-    Route::apiResource('products', ProductController::class)->only(['index']);
+    // Get /products (list) and GET /products/{product} {one product}
+    Route::apiResource('products', ProductController::class)->only(['index', 'show']);
 });

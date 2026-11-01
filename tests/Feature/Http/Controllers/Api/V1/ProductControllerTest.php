@@ -2,12 +2,15 @@
 
 namespace Tests\Feature\Http\Controllers\Api\V1;
 
+use App\Models\Product;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class ProductControllerTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A basic feature test example.
      */
@@ -16,5 +19,43 @@ class ProductControllerTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+    }
+
+    public function test_returns_15_paginated_products_with_links_and_meta_for_authenticated_user(): void
+    {
+        $user = User::factory()->create();
+        Product::factory()->count(17)->recycle($user)->create();
+
+        $response = $this->actingAs($user, 'api')->getJson('/api/v1/products');
+        $nextPageUrl = $response->json('links.next');
+
+        $response->assertOk()
+            ->assertJsonCount(15, 'data')
+            ->assertJsonStructure([
+                'data' => [
+                    ['type', 'id', 'attributes', 'relationships', 'links'],
+                ],
+                'links' => ['first', 'last', 'prev', 'next'],
+                'meta' => [
+                    'current_page',
+                    'from',
+                    'last_page',
+                    'links',
+                    'path',
+                    'per_page',
+                    'to',
+                    'total',
+                ],
+            ])
+            ->assertJsonPath('meta.per_page', 15)
+            ->assertJsonPath('meta.total', 17);
+        $this->assertIsString($nextPageUrl);
+        $this->assertStringEndsWith('page=2', $nextPageUrl);
+
+        $this->actingAs($user, 'api')
+            ->getJson('/api/v1/products?page=2')
+            ->assertOk()
+            ->assertJsonCount(2, 'data')
+            ->assertJsonPath('meta.current_page', 2);
     }
 }

@@ -3,16 +3,19 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\V1\ProductResource;
 use App\Models\Product;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+
 class ProductController extends Controller
 {
     /**
      * GET /api/v1/products
-     * Returns every product (pagination and filters come in later steps).
+     * Returns 15 products per page, transformed by ProductResource.
      */
-    public function index()
+    public function index(): AnonymousResourceCollection
     {
-        return Product::all();
+        return ProductResource::collection(Product::paginate(15));
     }
 
     /**
@@ -24,11 +27,13 @@ class ProductController extends Controller
     // }
 
     /**
-     * Display the specified resource.
+     * Get /api/v1/products/{product}
+     * Returns one product. Larave; loads it from the URL (route model binding)
+     * and answers 404 by itself when it does not exist
      */
-    public function show(string $id)
+    public function show(Product $product)
     {
-        //
+        return new ProductResource($product);
     }
 
     /**
