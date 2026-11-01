@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Resources\V1\ProductResource;
 use App\Models\Product;
+use App\Http\Filters\V1\ProductFilter;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class ProductController extends APIController
@@ -12,14 +13,12 @@ class ProductController extends APIController
      * GET /api/v1/products
      * Returns 15 products per page, transformed by ProductResource.
      */
-    public function index(): AnonymousResourceCollection
+    public function index(ProductFilter $filters): AnonymousResourceCollection
     {
-        // ?include=author: eager load the authors in one extra query
-        if ($this->include('author')) {
-            return ProductResource::collection(Product::with('author')->paginate());
-        }    
-
-        return ProductResource::collection(Product::paginate());
+        // Apply the filters from the URL (?status=A. ?product=*x*, ?include=author ...)
+        return ProductResource::collection(
+            Product::filter($filters)->paginate()
+        );
     }
 
     /**

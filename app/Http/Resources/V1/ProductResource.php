@@ -46,6 +46,7 @@ class ProductResource extends JsonResource
                     ],
                 ],
             ],
+            // The author object, present only when requested with ?include=author
             'includes' => $this->whenLoaded('author', function (User $author): array {
                 return [
                     'author' => [
