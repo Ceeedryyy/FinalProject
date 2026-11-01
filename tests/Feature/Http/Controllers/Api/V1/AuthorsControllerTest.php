@@ -68,6 +68,29 @@ class AuthorsControllerTest extends TestCase
             ->assertJsonPath('data.attributes.name', $author->name);
     }
 
+    public function test_includes_author_products_when_requested(): void
+    {
+        $authenticatedUser = User::factory()->create();
+        $author = User::factory()->create();
+        $products = Product::factory()
+            ->count(2)
+            ->for($author, 'author')
+            ->sequence(
+                ['product' => 'First Author Product'],
+                ['product' => 'Second Author Product'],
+            )
+            ->create();
+
+        $this->actingAs($authenticatedUser, 'api')
+            ->getJson("/api/v1/authors/{$author->getKey()}?include=products")
+            ->assertOk()
+            ->assertJsonCount(2, 'data.includes')
+            ->assertJsonPath('data.includes.0.id', $products[0]->getKey())
+            ->assertJsonPath('data.includes.0.attributes.product', 'First Author Product')
+            ->assertJsonPath('data.includes.1.id', $products[1]->getKey())
+            ->assertJsonPath('data.includes.1.attributes.product', 'Second Author Product');
+    }
+
     public function test_returns_404_for_a_user_without_products(): void
     {
         $authenticatedUser = User::factory()->create();

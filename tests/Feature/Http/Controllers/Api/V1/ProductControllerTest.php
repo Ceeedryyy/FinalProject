@@ -58,4 +58,37 @@ class ProductControllerTest extends TestCase
             ->assertJsonCount(2, 'data')
             ->assertJsonPath('meta.current_page', 2);
     }
+
+    public function test_includes_author_details_when_requested(): void
+    {
+        $authenticatedUser = User::factory()->create();
+        $author = User::factory()->create([
+            'name' => 'Product Author',
+            'email' => 'author@example.test',
+        ]);
+        $product = Product::factory()->for($author, 'author')->create();
+
+        $this->actingAs($authenticatedUser, 'api')
+            ->getJson('/api/v1/products?include=author')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $product->getKey())
+            ->assertJsonPath('data.0.includes.author.name', 'Product Author')
+            ->assertJsonPath('data.0.includes.author.email', 'author@example.test')
+            ->assertJsonPath(
+                'data.0.includes.author.links.self',
+                route('authors.show', ['author' => $author->getKey()]),
+            );
+    }
+
+    public function test_omits_author_includes_when_not_requested(): void
+    {
+        $authenticatedUser = User::factory()->create();
+        $author = User::factory()->create();
+        Product::factory()->for($author, 'author')->create();
+
+        $this->actingAs($authenticatedUser, 'api')
+            ->getJson('/api/v1/products')
+            ->assertOk()
+            ->assertJsonMissingPath('data.0.includes');
+    }
 }

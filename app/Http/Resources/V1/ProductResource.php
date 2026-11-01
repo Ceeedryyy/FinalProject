@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\V1;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -45,6 +46,17 @@ class ProductResource extends JsonResource
                     ],
                 ],
             ],
+            'includes' => $this->whenLoaded('author', function (User $author): array {
+                return [
+                    'author' => [
+                        'name' => $author->name,
+                        'email' => $author->email,
+                        'links' => [
+                            'self' => route('authors.show', ['author' => $author->getKey()]),
+                        ],
+                    ],
+                ];
+            }),
             
             // Link to this product
             'links' => [
