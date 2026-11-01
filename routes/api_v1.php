@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ProductController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\AuthorsController;
 
 
 // Public routes: no token needed
@@ -20,4 +21,7 @@ Route::middleware('auth:api')->group(function () {
     });
     // Get /products (list) and GET /products/{product} {one product}
     Route::apiResource('products', ProductController::class)->only(['index', 'show']);
+
+    // Auhtors are read only: list and show
+    Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);   
 });
