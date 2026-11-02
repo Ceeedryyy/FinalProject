@@ -18,8 +18,9 @@ class AuthorsController extends APIController
      */
     public function index(AuthorFilter $filters): AnonymousResourceCollection
     {
+        // Authors only, with the filters and sorting from the URL applied
         return UserResource::collection(
-            User::has('products')->filter($filters)->paginate(15)
+            User::has('products')->filter($filters)->paginate()
         );
     }
 

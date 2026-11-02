@@ -174,4 +174,91 @@ class ProductControllerTest extends TestCase
             ->assertOk()
             ->assertJsonMissingPath('data.0.includes');
     }
+
+    public function test_authenticated_user_can_create_a_product(): void
+    {
+        $user = User::factory()->create();
+        $payload = [
+            'data' => [
+                'attributes' => [
+                    'product' => 'Desk Lamp',
+                    'description' => 'An adjustable desk lamp.',
+                    'status' => 'A',
+                ],
+                'relationships' => [
+                    'user' => [
+                        'data' => [
+                            'id' => $user->getKey(),
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $response = $this->actingAs($user, 'api')
+            ->postJson('/api/v1/products', $payload);
+
+        $response->assertCreated()
+            ->assertJsonPath('data.type', 'products')
+            ->assertJsonPath('data.attributes.product', 'Desk Lamp')
+            ->assertJsonPath('data.attributes.status', 'A')
+            ->assertJsonPath('data.relationships.author.data.id', $user->getKey());
+        $this->assertDatabaseHas('products', [
+            'product' => 'Desk Lamp',
+            'description' => 'An adjustable desk lamp.',
+            'status' => 'A',
+            'user_id' => $user->getKey(),
+        ]);
+    }
+
+    public function test_product_creation_returns_all_validation_errors_for_missing_description_user_and_invalid_status(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user, 'api')
+            ->postJson('/api/v1/products', [
+                'data' => [
+                    'attributes' => [
+                        'product' => 'Headphone',
+                        'status' => 'Z',
+                    ],
+                ],
+            ]);
+
+        $response->assertUnprocessable()
+            ->assertInvalid([
+                'data.attributes.description' => 'required',
+                'data.attributes.status' => 'The data.attributes.status value is invalid. Please use A, C, H, or X.',
+                'data.relationships.user.data.id' => 'required',
+            ]);
+
+        $this->assertDatabaseCount('products', 0);
+    }
+
+    public function test_product_creation_requires_authentication(): void
+    {
+        $this->postJson('/api/v1/products', [])
+            ->assertUnauthorized();
+
+        $this->assertDatabaseCount('products', 0);
+    }
+
+    public function test_product_creation_rejects_an_invalid_payload(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user, 'api')
+            ->postJson('/api/v1/products', [])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'data',
+                'data.attributes',
+                'data.attributes.product',
+                'data.attributes.description',
+                'data.attributes.status',
+                'data.relationships.user.data.id',
+            ]);
+
+        $this->assertDatabaseCount('products', 0);
+    }
 }

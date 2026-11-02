@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Resources\V1\ProductResource;
 use App\Models\Product;
 use App\Http\Filters\V1\ProductFilter;
+use App\Http\Requests\Api\V1\StoreProductsRequest;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class ProductController extends APIController
@@ -41,6 +43,23 @@ class ProductController extends APIController
             return new ProductResource($product->load('author'));
         }
         return new ProductResource($product);
+    }
+
+    /**
+     * POST /api/v1/products
+     * Validates the body, creates the product, and returns it with 201 Created.
+     */
+    public function store(StoreProductsRequest $request): JsonResponse
+    {
+        $attributes = $request->mappedAttributes();
+        unset($attributes['user_id']);
+        $attributes['description'] = $attributes['description'] ?? '';
+
+        $product = $request->user()->products()->create($attributes);
+
+        return (new ProductResource($product))
+            ->response()
+            ->setStatusCode(201);
     }
 
     /**

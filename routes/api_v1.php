@@ -20,8 +20,8 @@ Route::middleware('auth:api')->group(function () {
         Route::get('me', [AuthController::class, 'me']);
         Route::post('refresh', [AuthController::class, 'refresh']);
     });
-    // Get /products (list) and GET /products/{product} {one product}
-    Route::apiResource('products', ProductController::class)->only(['index', 'show']);
+    // GET /products (list), GET /products/{product}, and POST /products (create).
+    Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store']);
 
     // Auhtors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']); 
