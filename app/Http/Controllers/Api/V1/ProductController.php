@@ -71,10 +71,13 @@ class ProductController extends APIController
     // }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete /api/v1/products/{products}
+     * Deletes the product. A missing product never reaches this method: Laravel answers 404.
      */
-    public function destroy(string $id)
+    public function destroy(Product $product)
     {
-        //
+        $product->delete();
+
+        return $this->ok('Product successfully deleted');
     }
 }
