@@ -17,16 +17,22 @@ class UserProductsControllerTest extends TestCase
         $requestedUser = User::factory()->create();
         $anotherUser = User::factory()->create();
         $requestedUserProducts = Product::factory()
-            ->count(2)
             ->for($requestedUser, 'author')
+            ->sequence(
+                ['product' => 'Zebra'],
+                ['product' => 'Apple'],
+            )
+            ->count(2)
             ->create();
         Product::factory()->for($anotherUser, 'author')->create();
 
         $response = $this->actingAs($authenticatedUser, 'api')
-            ->getJson("/api/v1/users/{$requestedUser->getKey()}/products");
+            ->getJson("/api/v1/users/{$requestedUser->getKey()}/products?sort=product");
 
         $response->assertOk()
-            ->assertJsonCount(2, 'data');
+            ->assertJsonCount(2, 'data')
+            ->assertJsonPath('data.0.attributes.product', 'Apple')
+            ->assertJsonPath('data.1.attributes.product', 'Zebra');
         $this->assertEqualsCanonicalizing(
             $requestedUserProducts->modelKeys(),
             array_column($response->json('data'), 'id'),

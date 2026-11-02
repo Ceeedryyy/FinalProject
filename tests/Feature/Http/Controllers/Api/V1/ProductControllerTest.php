@@ -59,6 +59,89 @@ class ProductControllerTest extends TestCase
             ->assertJsonPath('meta.current_page', 2);
     }
 
+    public function test_filters_by_status_and_sorts_products_by_name_ascending(): void
+    {
+        $user = User::factory()->create();
+        Product::factory()
+            ->for($user, 'author')
+            ->sequence(
+                ['product' => 'Zebra', 'status' => 'A'],
+                ['product' => 'Apple', 'status' => 'A'],
+                ['product' => 'Mango', 'status' => 'A'],
+                ['product' => 'Banana', 'status' => 'C'],
+            )
+            ->count(4)
+            ->create();
+
+        $this->actingAs($user, 'api')
+            ->getJson('/api/v1/products?status=A&sort=product')
+            ->assertOk()
+            ->assertJsonCount(3, 'data')
+            ->assertJsonPath('meta.total', 3)
+            ->assertJsonPath('data.0.attributes.product', 'Apple')
+            ->assertJsonPath('data.0.attributes.status', 'A')
+            ->assertJsonPath('data.1.attributes.product', 'Mango')
+            ->assertJsonPath('data.1.attributes.status', 'A')
+            ->assertJsonPath('data.2.attributes.product', 'Zebra')
+            ->assertJsonPath('data.2.attributes.status', 'A');
+    }
+
+    public function test_sorts_products_by_status_then_name_and_accepts_page_one(): void
+    {
+        $user = User::factory()->create();
+        Product::factory()
+            ->for($user, 'author')
+            ->sequence(
+                ['product' => 'Zebra', 'status' => 'C'],
+                ['product' => 'Mango', 'status' => 'A'],
+                ['product' => 'Apple', 'status' => 'A'],
+                ['product' => 'Banana', 'status' => 'C'],
+            )
+            ->count(4)
+            ->create();
+
+        $this->actingAs($user, 'api')
+            ->getJson('/api/v1/products?sort=status,product&page=1')
+            ->assertOk()
+            ->assertJsonCount(4, 'data')
+            ->assertJsonPath('meta.current_page', 1)
+            ->assertJsonPath('data.0.attributes.product', 'Apple')
+            ->assertJsonPath('data.0.attributes.status', 'A')
+            ->assertJsonPath('data.1.attributes.product', 'Mango')
+            ->assertJsonPath('data.1.attributes.status', 'A')
+            ->assertJsonPath('data.2.attributes.product', 'Banana')
+            ->assertJsonPath('data.2.attributes.status', 'C')
+            ->assertJsonPath('data.3.attributes.product', 'Zebra')
+            ->assertJsonPath('data.3.attributes.status', 'C');
+    }
+
+    public function test_sorts_products_by_creation_time_ascending(): void
+    {
+        $user = User::factory()->create();
+        Product::factory()
+            ->for($user, 'author')
+            ->sequence(
+                ['product' => 'Newest', 'created_at' => '2026-01-03 00:00:00'],
+                ['product' => 'Oldest', 'created_at' => '2026-01-01 00:00:00'],
+                ['product' => 'Middle', 'created_at' => '2026-01-02 00:00:00'],
+            )
+            ->count(3)
+            ->create();
+
+        $response = $this->actingAs($user, 'api')
+            ->getJson('/api/v1/products?sort=createdAt');
+
+        $response->assertOk()
+            ->assertJsonCount(3, 'data');
+        $this->assertSame(
+            ['Oldest', 'Middle', 'Newest'],
+            array_map(
+                fn (array $product): string => $product['attributes']['product'],
+                $response->json('data'),
+            ),
+        );
+    }
+
     public function test_includes_author_details_when_requested(): void
     {
         $authenticatedUser = User::factory()->create();

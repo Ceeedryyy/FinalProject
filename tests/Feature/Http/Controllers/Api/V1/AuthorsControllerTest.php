@@ -55,6 +55,34 @@ class AuthorsControllerTest extends TestCase
             ->assertJsonPath('meta.current_page', 2);
     }
 
+    public function test_filters_authors_by_name_and_sorts_them_ascending(): void
+    {
+        $authenticatedUser = User::factory()->create();
+        $zara = User::factory()->create(['name' => 'Zara']);
+        $alice = User::factory()->create(['name' => 'Alice']);
+        $colin = User::factory()->create(['name' => 'Colin']);
+        $brian = User::factory()->create(['name' => 'Brian']);
+
+        Product::factory()->for($zara, 'author')->create();
+        Product::factory()->for($alice, 'author')->create();
+        Product::factory()->for($colin, 'author')->create();
+        Product::factory()->for($brian, 'author')->create();
+
+        $response = $this->actingAs($authenticatedUser, 'api')
+            ->getJson('/api/v1/authors?sort=name&name=*a*');
+
+        $response->assertOk()
+            ->assertJsonCount(3, 'data')
+            ->assertJsonPath('meta.total', 3);
+        $this->assertSame(
+            ['Alice', 'Brian', 'Zara'],
+            array_map(
+                fn (array $author): string => $author['attributes']['name'],
+                $response->json('data'),
+            ),
+        );
+    }
+
     public function test_returns_one_author_who_has_products(): void
     {
         $authenticatedUser = User::factory()->create();
@@ -89,6 +117,22 @@ class AuthorsControllerTest extends TestCase
             ->assertJsonPath('data.includes.0.attributes.product', 'First Author Product')
             ->assertJsonPath('data.includes.1.id', $products[1]->getKey())
             ->assertJsonPath('data.includes.1.attributes.product', 'Second Author Product');
+    }
+
+    public function test_includes_author_products_in_the_index_when_requested(): void
+    {
+        $authenticatedUser = User::factory()->create();
+        $author = User::factory()->create();
+        Product::factory()
+            ->count(2)
+            ->for($author, 'author')
+            ->create();
+
+        $this->actingAs($authenticatedUser, 'api')
+            ->getJson('/api/v1/authors?include=products')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $author->getKey())
+            ->assertJsonCount(2, 'data.0.includes');
     }
 
     public function test_returns_404_for_a_user_without_products(): void
