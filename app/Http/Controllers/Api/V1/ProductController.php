@@ -6,6 +6,7 @@ use App\Http\Resources\V1\ProductResource;
 use App\Models\Product;
 use App\Http\Filters\V1\ProductFilter;
 use App\Http\Requests\Api\V1\StoreProductsRequest;
+use App\Http\Requests\Api\V1\ReplaceProductRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
@@ -79,5 +80,21 @@ class ProductController extends APIController
         $product->delete();
 
         return $this->ok('Product successfully deleted');
+    }
+
+    /**
+     * PUT /api/v1/products/{product}
+     * Replaces the whole product: every field must be sent.
+     */
+    public function replace(ReplaceProductRequest $request, Product $product)
+    {
+        $product->update($request->mappedAttributes([
+            'data.product' => 'product',
+            'data.description' => 'description',
+            'data.status' => 'status',
+            'relationships.user.data.id' => 'user_id',
+        ]));
+
+        return new ProductResource($product);
     }
 }

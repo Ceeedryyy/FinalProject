@@ -235,6 +235,47 @@ class ProductControllerTest extends TestCase
         $this->assertDatabaseCount('products', 0);
     }
 
+    public function test_put_replaces_a_product_and_returns_the_updated_product(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->for($user, 'author')->create([
+            'product' => 'Old Hammer',
+            'description' => 'Original description',
+            'status' => 'C',
+        ]);
+        $payload = [
+            'data' => [
+                'product' => 'Wooden Hammer',
+                'description' => 'Replace via PUT',
+                'status' => 'A',
+            ],
+            'relationships' => [
+                'user' => [
+                    'data' => [
+                        'id' => $user->getKey(),
+                    ],
+                ],
+            ],
+        ];
+
+        $response = $this->actingAs($user, 'api')
+            ->putJson("/api/v1/products/{$product->getKey()}", $payload);
+
+        $response->assertOk()
+            ->assertJsonPath('data.id', $product->getKey())
+            ->assertJsonPath('data.attributes.product', 'Wooden Hammer')
+            ->assertJsonPath('data.attributes.description', 'Replace via PUT')
+            ->assertJsonPath('data.attributes.status', 'A');
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->getKey(),
+            'product' => 'Wooden Hammer',
+            'description' => 'Replace via PUT',
+            'status' => 'A',
+            'user_id' => $user->getKey(),
+        ]);
+    }
+
     public function test_product_creation_requires_authentication(): void
     {
         $this->postJson('/api/v1/products', [])
