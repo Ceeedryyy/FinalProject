@@ -276,6 +276,39 @@ class ProductControllerTest extends TestCase
         ]);
     }
 
+    public function test_patch_updates_only_the_submitted_product_status(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->for($user, 'author')->create([
+            'product' => 'Original product name',
+            'description' => 'Original product description',
+            'status' => 'A',
+        ]);
+
+        $response = $this->actingAs($user, 'api')
+            ->patchJson("/api/v1/products/{$product->getKey()}", [
+                'data' => [
+                    'attributes' => [
+                        'status' => 'H',
+                    ],
+                ],
+            ]);
+
+        $response->assertOk()
+            ->assertJsonPath('data.id', $product->getKey())
+            ->assertJsonPath('data.attributes.status', 'H')
+            ->assertJsonPath('data.attributes.product', 'Original product name')
+            ->assertJsonPath('data.attributes.description', 'Original product description');
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->getKey(),
+            'product' => 'Original product name',
+            'description' => 'Original product description',
+            'status' => 'H',
+            'user_id' => $user->getKey(),
+        ]);
+    }
+
     public function test_product_creation_requires_authentication(): void
     {
         $this->postJson('/api/v1/products', [])

@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Http\Filters\V1\ProductFilter;
 use App\Http\Requests\Api\V1\StoreProductsRequest;
 use App\Http\Requests\Api\V1\ReplaceProductRequest;
+use App\Http\Requests\Api\V1\UpdateProductRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
@@ -94,6 +95,18 @@ class ProductController extends APIController
             'data.status' => 'status',
             'relationships.user.data.id' => 'user_id',
         ]));
+
+        return new ProductResource($product);
+    }
+
+    /**
+     * PATCH /api/v1/products/{product}
+     * Updates only the fields that were sent (see UpdateProductRequest).
+     */
+    public function update(UpdateProductRequest $request, Product $product)
+    {
+        // mappedAttributes() returns only the keys present in the request
+        $product->update($request->mappedAttributes());
 
         return new ProductResource($product);
     }

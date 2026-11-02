@@ -26,6 +26,9 @@ Route::middleware('auth:api')->group(function () {
     //PUT replaces the whole product (our own method name: replace)
     Route::put('products/{product}',[ProductController::class, 'replace']);
 
+    // PATCH updates only the fields that were sent
+    Route::patch('products/{product}', [ProductController::class, 'update']);
+
     // Auhtors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']); 
     
