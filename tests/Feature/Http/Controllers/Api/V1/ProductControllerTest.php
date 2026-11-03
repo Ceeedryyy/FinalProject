@@ -5,6 +5,7 @@ namespace Tests\Feature\Http\Controllers\Api\V1;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use Tests\TestCase;
 
 class ProductControllerTest extends TestCase
@@ -305,6 +306,40 @@ class ProductControllerTest extends TestCase
             'product' => 'Original product name',
             'description' => 'Original product description',
             'status' => 'H',
+            'user_id' => $user->getKey(),
+        ]);
+    }
+
+    public function test_product_owner_can_patch_the_product_name_and_receives_the_updated_product(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->for($user, 'author')->create([
+            'product' => 'Original product name',
+            'description' => 'Original product description',
+            'status' => 'A',
+        ]);
+        $token = JWTAuth::fromUser($user);
+
+        $response = $this->withToken($token)
+            ->patchJson("/api/v1/products/{$product->getKey()}", [
+                'data' => [
+                    'attributes' => [
+                        'product' => 'My new name',
+                    ],
+                ],
+            ]);
+
+        $response->assertOk()
+            ->assertJsonPath('data.id', $product->getKey())
+            ->assertJsonPath('data.attributes.product', 'My new name')
+            ->assertJsonPath('data.attributes.description', 'Original product description')
+            ->assertJsonPath('data.attributes.status', 'A');
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->getKey(),
+            'product' => 'My new name',
+            'description' => 'Original product description',
+            'status' => 'A',
             'user_id' => $user->getKey(),
         ]);
     }
