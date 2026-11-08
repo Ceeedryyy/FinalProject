@@ -5,6 +5,7 @@ namespace Tests\Feature\Http\Controllers\Api\V1;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use Tests\TestCase;
 
@@ -196,7 +197,7 @@ class ProductControllerTest extends TestCase
             ],
         ];
 
-        $response = $this->actingAs($user, 'api')
+        $response = $this->withToken(JWTAuth::fromUser($user))
             ->postJson('/api/v1/products', $payload);
 
         $response->assertCreated()
@@ -239,6 +240,7 @@ class ProductControllerTest extends TestCase
     public function test_put_replaces_a_product_and_returns_the_updated_product(): void
     {
         $user = User::factory()->create();
+        $user->forceFill(['is_manager' => true])->save();
         $product = Product::factory()->for($user, 'author')->create([
             'product' => 'Old Hammer',
             'description' => 'Original description',
@@ -259,7 +261,7 @@ class ProductControllerTest extends TestCase
             ],
         ];
 
-        $response = $this->actingAs($user, 'api')
+        $response = $this->withToken(JWTAuth::fromUser($user))
             ->putJson("/api/v1/products/{$product->getKey()}", $payload);
 
         $response->assertOk()
@@ -286,7 +288,7 @@ class ProductControllerTest extends TestCase
             'status' => 'A',
         ]);
 
-        $response = $this->actingAs($user, 'api')
+        $response = $this->withToken(JWTAuth::fromUser($user))
             ->patchJson("/api/v1/products/{$product->getKey()}", [
                 'data' => [
                     'attributes' => [
@@ -369,5 +371,142 @@ class ProductControllerTest extends TestCase
             ]);
 
         $this->assertDatabaseCount('products', 0);
+    }
+
+    #[DataProvider('productWriteAbilityMatrix')]
+    public function test_product_write_access_matches_the_jwt_ability_matrix(
+        string $method,
+        bool $isManager,
+        bool $ownsProduct,
+        int $expectedStatus,
+    ): void {
+        $user = User::factory()->create();
+
+        if ($isManager) {
+            $user->forceFill(['is_manager' => true])->save();
+        }
+
+        $productOwner = $ownsProduct ? $user : User::factory()->create();
+        $product = $method === 'POST'
+            ? null
+            : Product::factory()->for($productOwner, 'author')->create([
+                'product' => 'Original product',
+                'description' => 'Original description',
+                'status' => 'A',
+            ]);
+        $token = JWTAuth::fromUser($user);
+        $this->withToken($token);
+
+        $response = match ($method) {
+            'POST' => $this->postJson('/api/v1/products', [
+                'data' => [
+                    'attributes' => [
+                        'product' => 'New product',
+                        'description' => 'Created by token holder',
+                        'status' => 'A',
+                    ],
+                    'relationships' => [
+                        'user' => ['data' => ['id' => $user->getKey()]],
+                    ],
+                ],
+            ]),
+            'PUT' => $this->putJson("/api/v1/products/{$product->getKey()}", [
+                'data' => [
+                    'product' => 'Replaced product',
+                    'description' => 'Replaced description',
+                    'status' => 'C',
+                ],
+                'relationships' => [
+                    'user' => ['data' => ['id' => $productOwner->getKey()]],
+                ],
+            ]),
+            'PATCH' => $this->patchJson("/api/v1/products/{$product->getKey()}", [
+                'data' => ['attributes' => ['status' => 'C']],
+            ]),
+            'DELETE' => $this->deleteJson("/api/v1/products/{$product->getKey()}"),
+        };
+
+        if ($expectedStatus === 403) {
+            $response->assertForbidden();
+
+            if ($product === null) {
+                $this->assertDatabaseCount('products', 0);
+            } else {
+                $this->assertDatabaseHas('products', [
+                    'id' => $product->getKey(),
+                    'product' => 'Original product',
+                    'status' => 'A',
+                    'user_id' => $productOwner->getKey(),
+                ]);
+            }
+
+            return;
+        }
+
+        if ($method === 'POST') {
+            $response->assertCreated();
+            $this->assertDatabaseHas('products', [
+                'product' => 'New product',
+                'user_id' => $user->getKey(),
+            ]);
+
+            return;
+        }
+
+        if ($method === 'DELETE') {
+            $response->assertOk();
+            $this->assertDatabaseMissing('products', ['id' => $product->getKey()]);
+
+            return;
+        }
+
+        $response->assertOk();
+        $this->assertDatabaseHas('products', [
+            'id' => $product->getKey(),
+            'product' => $method === 'PUT' ? 'Replaced product' : 'Original product',
+            'status' => 'C',
+            'user_id' => $productOwner->getKey(),
+        ]);
+    }
+
+    public static function productWriteAbilityMatrix(): array
+    {
+        return [
+            'manager can create' => ['POST', true, true, 201],
+            'regular user can create' => ['POST', false, true, 201],
+            'manager can replace another users product' => ['PUT', true, false, 200],
+            'regular user cannot replace their own product' => ['PUT', false, true, 403],
+            'manager can patch their own product' => ['PATCH', true, true, 200],
+            'regular user can patch their own product' => ['PATCH', false, true, 200],
+            'manager can patch another users product' => ['PATCH', true, false, 200],
+            'regular user cannot patch another users product' => ['PATCH', false, false, 403],
+            'manager can delete their own product' => ['DELETE', true, true, 200],
+            'regular user can delete their own product' => ['DELETE', false, true, 200],
+            'manager can delete another users product' => ['DELETE', true, false, 200],
+            'regular user cannot delete another users product' => ['DELETE', false, false, 403],
+        ];
+    }
+
+    public function test_regular_user_cannot_transfer_product_ownership_with_patch(): void
+    {
+        $user = User::factory()->create();
+        $anotherUser = User::factory()->create();
+        $product = Product::factory()->for($user, 'author')->create();
+
+        $response = $this->withToken(JWTAuth::fromUser($user))
+            ->patchJson("/api/v1/products/{$product->getKey()}", [
+                'data' => [
+                    'relationships' => [
+                        'user' => ['data' => ['id' => $anotherUser->getKey()]],
+                    ],
+                ],
+            ]);
+
+        $response->assertUnprocessable()
+            ->assertJsonValidationErrors(['data.relationships.user.data.id']);
+        $this->assertDatabaseHas('products', [
+            'id' => $product->getKey(),
+            'user_id' => $user->getKey(),
+        ]);
     }
 }

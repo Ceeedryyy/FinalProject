@@ -49,10 +49,13 @@ class ProductController extends APIController
 
     /**
      * POST /api/v1/products
-     * Validates the body, creates the product, and returns it with 201 Created.
      */
     public function store(StoreProductsRequest $request): JsonResponse
     {
+        if (! $this->isAble('create', Product::class)) {
+            return $this->notAuthorized('You are not authorized to create products');
+        }
+
         $attributes = $request->mappedAttributes();
         unset($attributes['user_id']);
         $attributes['description'] = $attributes['description'] ?? '';
@@ -76,8 +79,12 @@ class ProductController extends APIController
      * Delete /api/v1/products/{products}
      * Deletes the product. A missing product never reaches this method: Laravel answers 404.
      */
-    public function destroy(Product $product)
+    public function destroy(Product $product): JsonResponse
     {
+        if (! $this->isAble('delete', $product)) {
+            return $this->notAuthorized('You are not authorized to delete that resource');
+        }
+
         $product->delete();
 
         return $this->ok('Product successfully deleted');
@@ -87,8 +94,12 @@ class ProductController extends APIController
      * PUT /api/v1/products/{product}
      * Replaces the whole product: every field must be sent.
      */
-    public function replace(ReplaceProductRequest $request, Product $product)
+    public function replace(ReplaceProductRequest $request, Product $product): ProductResource|JsonResponse
     {
+        if (! $this->isAble('replace', $product)) {
+            return $this->notAuthorized('You are not authorized to replace that resource');
+        }
+
         $product->update($request->mappedAttributes([
             'data.product' => 'product',
             'data.description' => 'description',
@@ -103,7 +114,7 @@ class ProductController extends APIController
      * PATCH /api/v1/products/{product}
      * Updates only the fields that were sent, but only if the policy allows it.
      */
-    public function update(UpdateProductRequest $request, Product $product)
+    public function update(UpdateProductRequest $request, Product $product): ProductResource|JsonResponse
     {
         // Ask ProductPolicy::update() (owner, or a user holding the broader ability)
         if ($this->isAble('update', $product)) {

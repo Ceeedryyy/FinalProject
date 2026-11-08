@@ -13,6 +13,7 @@ use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Http\Filters\V1\QueryFilter;
 use Illuminate\Database\Eloquent\Builder;
+use App\Permissions\V1\Abilities;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -26,6 +27,8 @@ class User extends Authenticatable implements JWTSubject
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            // Returns true/false instead of 1/0
+            'is_manager' => 'boolean',
         ];
     }
     /**
@@ -40,18 +43,20 @@ class User extends Authenticatable implements JWTSubject
     /**
      * The value stored inside the token to identify the user (the user id).
      */
-    public function getJWTIdentifier()
+    public function getJWTIdentifier(): mixed
     {
         return $this->getKey();
     }
 
     /**
-     * Extra data stored in the token payload. Empty for now;
-     * Step 20 adds the user's abilities here.
+     * Extra data stored in the token payload: the user's abilities.
+     * They are written into the JWT every time the user logs in.
      */
-    public function getJWTCustomClaims()
+    public function getJWTCustomClaims(): array
     {
-        return [];
+        return [
+            'abilities' => Abilities::getAbilities($this),
+        ];
     }
 
     /**
@@ -60,5 +65,20 @@ class User extends Authenticatable implements JWTSubject
     public function scopeFilter(Builder $builder, QueryFilter $filter): Builder
     {
         return $filter->apply($builder);
+    }
+
+    /**
+     * Checks an ability stored in the current JWT, for example 'product:update'.
+     * Sanctum's own tokenCan() does not read JWT claims, so we implement it here.
+     */
+    public function tokenCan(string $ability): bool
+    {
+        if (request()->bearerToken() === null) {
+            return false;
+        }
+
+        $abilities = auth('api')->payload()->get('abilities') ?? [];
+
+        return in_array($ability, $abilities, true);
     }
 }

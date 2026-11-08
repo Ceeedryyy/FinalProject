@@ -35,5 +35,15 @@ class DatabaseSeeder extends Seeder
         Product::factory(100)
             ->recycle($users)
             ->create();
+
+        // A manager account used to test the manager abilities
+        $manager = User::firstOrCreate(
+            ['email' => 'manager@manager.com'],
+            [
+                'password' => bcrypt('password'),
+                'name' => 'The Manager',
+            ]
+        );
+        $manager->forceFill(['is_manager' => true])->save();
     }
 }

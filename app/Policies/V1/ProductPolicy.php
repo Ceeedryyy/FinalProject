@@ -4,16 +4,15 @@ namespace App\Policies\V1;
 
 use App\Models\Product;
 use App\Models\User;
+use App\Permissions\V1\Abilities;
 
 /**
  * Authorization rules for products. Each method returns true (allowed) or false (denied)
+ * The rules read the abilities stored in the user's JWT.
  */
 
 class ProductPolicy
 {
-    /**
-     * May this user update this product? Only its owner may (for now).
-     */
     public function viewAny(User $user): bool
     {
         return false;
@@ -32,23 +31,47 @@ class ProductPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->tokenCan(Abilities::CreateProduct)
+            || $user->tokenCan(Abilities::CreateOwnProduct);
     }
 
     /**
-     * Determine whether the user can update the model.
+     * May this user update a product with PATCH?
      */
     public function update(User $user, Product $product): bool
     {
-        return $user->id === $product->user_id;
+        //Broad ability: any product
+        if ($user->tokenCan(Abilities::UpdateProduct)) {
+            return true;
+        }
+
+        // "Own" ability: only a product the user owns
+        if ($user->tokenCan(Abilities::UpdateOwnProduct)) {
+            return $user->id === $product->user_id;
+        }
+
+        return false;
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * May this user replace a product with PUT? Replacement is manager-only.
+     */
+    public function replace(User $user, Product $product): bool
+    {
+        return $user->tokenCan(Abilities::ReplaceProduct);
+    }
+
+    /**
+     * May this user delete this product?
      */
     public function delete(User $user, Product $product): bool
     {
-        return false;
+        if ($user->tokenCan(Abilities::DeleteProduct)) {
+            return true;
+        }
+
+        return $user->tokenCan(Abilities::DeleteOwnProduct)
+            && $user->id === $product->user_id;
     }
 
     /**
