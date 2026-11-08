@@ -213,6 +213,60 @@ class ProductControllerTest extends TestCase
         ]);
     }
 
+    public function test_regular_user_can_only_create_a_product_for_their_own_user_id(): void
+    {
+        $user = User::factory()->create();
+        $anotherUser = User::factory()->create();
+        $token = JWTAuth::fromUser($user);
+
+        $response = $this->withToken($token)
+            ->postJson('/api/v1/products', [
+                'data' => [
+                    'attributes' => [
+                        'product' => 'Desk Lamp',
+                        'description' => 'An adjustable desk lamp.',
+                        'status' => 'A',
+                    ],
+                    'relationships' => [
+                        'user' => ['data' => ['id' => $anotherUser->getKey()]],
+                    ],
+                ],
+            ]);
+
+        $response->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'data.relationships.user.data.id' => 'The data.relationships.user.data.id field must be '.$user->getKey().'.',
+            ]);
+        $this->assertDatabaseCount('products', 0);
+    }
+
+    public function test_manager_can_create_a_product_for_their_own_user_id(): void
+    {
+        $manager = User::factory()->create();
+        $manager->forceFill(['is_manager' => true])->save();
+
+        $response = $this->withToken(JWTAuth::fromUser($manager))
+            ->postJson('/api/v1/products', [
+                'data' => [
+                    'attributes' => [
+                        'product' => 'Desk Lamp',
+                        'description' => 'An adjustable desk lamp.',
+                        'status' => 'A',
+                    ],
+                    'relationships' => [
+                        'user' => ['data' => ['id' => $manager->getKey()]],
+                    ],
+                ],
+            ]);
+
+        $response->assertCreated()
+            ->assertJsonPath('data.relationships.author.data.id', $manager->getKey());
+        $this->assertDatabaseHas('products', [
+            'product' => 'Desk Lamp',
+            'user_id' => $manager->getKey(),
+        ]);
+    }
+
     public function test_product_creation_returns_all_validation_errors_for_missing_description_user_and_invalid_status(): void
     {
         $user = User::factory()->create();
@@ -503,10 +557,37 @@ class ProductControllerTest extends TestCase
             ]);
 
         $response->assertUnprocessable()
-            ->assertJsonValidationErrors(['data.relationships.user.data.id']);
+            ->assertJsonValidationErrors([
+                'data.relationships.user.data.id' => 'The data.relationships.user.data.id field is prohibited.',
+            ]);
         $this->assertDatabaseHas('products', [
             'id' => $product->getKey(),
             'user_id' => $user->getKey(),
+        ]);
+    }
+
+    public function test_manager_can_change_product_author_with_patch(): void
+    {
+        $manager = User::factory()->create();
+        $manager->forceFill(['is_manager' => true])->save();
+        $originalAuthor = User::factory()->create();
+        $newAuthor = User::factory()->create();
+        $product = Product::factory()->for($originalAuthor, 'author')->create();
+
+        $response = $this->withToken(JWTAuth::fromUser($manager))
+            ->patchJson("/api/v1/products/{$product->getKey()}", [
+                'data' => [
+                    'relationships' => [
+                        'user' => ['data' => ['id' => $newAuthor->getKey()]],
+                    ],
+                ],
+            ]);
+
+        $response->assertOk()
+            ->assertJsonPath('data.relationships.author.data.id', $newAuthor->getKey());
+        $this->assertDatabaseHas('products', [
+            'id' => $product->getKey(),
+            'user_id' => $newAuthor->getKey(),
         ]);
     }
 }

@@ -20,17 +20,13 @@ class UpdateProductRequest extends BaseProductRequest
     }
 
     /**
-     * Validation rules for updating a product. "sometimes" means:
-     * validate the field only when it was sent.
+     * Validate rules for updating a product.
      */
     public function rules(): array
     {
-        $productOwnerId = $this->route('product')->user_id;
-        $userRelationshipRules = ['sometimes', 'integer', 'exists:users,id'];
-
-        if (! $this->user()->tokenCan(Abilities::UpdateProduct)) {
-            $userRelationshipRules[] = Rule::in([$productOwnerId]);
-        }
+        $userRelationshipRules = $this->user()->tokenCan(Abilities::UpdateProduct)
+            ? ['sometimes', 'integer', 'exists:users,id']
+            : ['prohibited'];
 
         return [
             'data.attributes.product' => 'sometimes|string',

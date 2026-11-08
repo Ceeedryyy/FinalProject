@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Api\V1;
 
+use App\Permissions\V1\Abilities;
 use Illuminate\Validation\Rule;
 
 /**
@@ -23,18 +24,29 @@ class StoreProductsRequest extends BaseProductRequest
      */
     public function rules(): array
     {
-        return [
+        $user = $this->user();
+        $userIdAttribute = 'data.relationships.user.data.id';
+        $userIdRules = [
+            'required',
+            'integer',
+            'exists:users,id',
+        ];
+
+        if ($user->tokenCan(Abilities::CreateOwnProduct)) {
+            $userIdRules[] = 'size:'.$user->getKey();
+        } else {
+            $userIdRules[] = Rule::in([$user->getKey()]);
+        }
+
+        $rules = [
             'data' => ['required', 'array'],
             'data.attributes' => ['required', 'array'],
             'data.attributes.product' => ['required', 'string'],
             'data.attributes.description' => ['required', 'string'],
             'data.attributes.status' => ['required', 'string', 'in:A,C,H,X'],
-            'data.relationships.user.data.id' => [
-                'required',
-                'integer',
-                'exists:users,id',
-                Rule::in([$this->user()->getKey()]),
-            ],
+            $userIdAttribute => $userIdRules,
         ];
+
+        return $rules;
     }
 }
