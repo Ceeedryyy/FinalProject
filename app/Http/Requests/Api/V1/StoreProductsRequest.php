@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Api\V1;
 
 use App\Permissions\V1\Abilities;
+use Illuminate\Validation\Validator;
 use Illuminate\Validation\Rule;
 
 /**
@@ -26,16 +27,23 @@ class StoreProductsRequest extends BaseProductRequest
     {
         $user = $this->user();
         $userIdAttribute = 'data.relationships.user.data.id';
-        $userIdRules = [
-            'required',
-            'integer',
-            'exists:users,id',
-        ];
+        $routeUser = $this->route('user');
 
-        if ($user->tokenCan(Abilities::CreateOwnProduct)) {
-            $userIdRules[] = 'size:'.$user->getKey();
+        if ($routeUser !== null) {
+            $userIdRules = [
+                'sometimes',
+                'integer',
+                'exists:users,id',
+                Rule::in([$routeUser->getKey()]),
+            ];
         } else {
-            $userIdRules[] = Rule::in([$user->getKey()]);
+            $userIdRules = ['required', 'integer', 'exists:users,id'];
+
+            if ($user->tokenCan(Abilities::CreateOwnProduct)) {
+                $userIdRules[] = 'size:'.$user->getKey();
+            } else {
+                $userIdRules[] = Rule::in([$user->getKey()]);
+            }
         }
 
         $rules = [
@@ -48,5 +56,26 @@ class StoreProductsRequest extends BaseProductRequest
         ];
 
         return $rules;
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                $routeUser = $this->route('user');
+                $authenticatedUser = $this->user();
+
+                if (
+                    $routeUser !== null
+                    && $authenticatedUser->tokenCan(Abilities::CreateOwnProduct)
+                    && $routeUser->getKey() !== $authenticatedUser->getKey()
+                ) {
+                    $validator->errors()->add(
+                        'user',
+                        'The user field must be '.$authenticatedUser->getKey().'.',
+                    );
+                }
+            },
+        ];
     }
 }

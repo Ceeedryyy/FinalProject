@@ -25,11 +25,19 @@ class Product extends Model
 
     /**
      * The user who wrote the product. Each product belongs to one user,
-     * found throug the user_id column.
+     * found through the user_id column.
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /**
+     * Alias for user() to support both relationships
      */
     public function author(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->user();
     }
 
     /**

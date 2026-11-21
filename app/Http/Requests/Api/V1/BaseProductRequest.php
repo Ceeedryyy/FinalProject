@@ -12,7 +12,7 @@ class BaseProductRequest extends FormRequest
 {
     /**
      * Converts the nested JSON:API payload into database columns.
-     * Onle keys that were actually sent are returned, which is what makes PATCH work.
+     * Only keys that were actually sent are returned, which is what makes PATCH work.
      * 
      * Example: data.attributes.product -> product
      */
@@ -24,6 +24,10 @@ class BaseProductRequest extends FormRequest
             'data.attributes.description' => 'description',
             'data.attributes.status' => 'status',
             'data.relationships.user.data.id' => 'user_id',
+            // Also support flat structure for PUT requests
+            'data.product' => 'product',
+            'data.description' => 'description',
+            'data.status' => 'status',
         ], $otherAttributes);
 
         $attributesToUpdate = [];

@@ -1,0 +1,617 @@
+{
+	"info": {
+		"_postman_id": "laravel-api-tests",
+		"name": "Laravel API - User Products Complete Tests",
+		"description": "Complete test suite for user-scoped product endpoints with authorization",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Setup - Login User 5",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Login successful\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.data).to.have.property('access_token');",
+							"    pm.collectionVariables.set(\"user5_token\", jsonData.data.access_token);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"thea32@example.net\",\n    \"password\": \"password\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. Setup - Login User 6",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Login successful\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.data).to.have.property('access_token');",
+							"    pm.collectionVariables.set(\"user6_token\", jsonData.data.access_token);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"norris50@example.org\",\n    \"password\": \"password\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. Setup - Login Manager",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Login successful\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.data).to.have.property('access_token');",
+							"    pm.collectionVariables.set(\"manager_token\", jsonData.data.access_token);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"manager@manager.com\",\n    \"password\": \"password\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4. POST /users/5/products - Success (201)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Product created successfully\", function () {",
+							"    pm.response.to.have.status(201);",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.data).to.have.property('id');",
+							"    pm.collectionVariables.set(\"product_id_user5\", jsonData.data.id);",
+							"    pm.expect(jsonData.data.relationships.author.data.id).to.equal(\"5\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{user5_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"data\": {\n        \"attributes\": {\n            \"product\": \"Test Product from User 5\",\n            \"description\": \"This product belongs to user 5\",\n            \"status\": \"A\"\n        }\n    }\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/users/5/products",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"5",
+						"products"
+					]
+				},
+				"description": "Expected: 201. No author id needed in body - it comes from URL"
+			},
+			"response": []
+		},
+		{
+			"name": "5. POST /users/6/products - Validation Error (422)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Validation error: user field must be 5\", function () {",
+							"    pm.response.to.have.status(422);",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.errors).to.have.property('user');",
+							"    pm.expect(jsonData.errors.user[0]).to.include('5');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{user5_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"data\": {\n        \"attributes\": {\n            \"product\": \"Trying to create for user 6\",\n            \"description\": \"This should fail validation\",\n            \"status\": \"A\"\n        }\n    }\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/users/6/products",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"6",
+						"products"
+					]
+				},
+				"description": "Expected: 422 - user 5 trying to create product for user 6"
+			},
+			"response": []
+		},
+		{
+			"name": "6. PUT /users/5/products/{id} - Forbidden (403)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Forbidden: only managers can replace\", function () {",
+							"    pm.response.to.have.status(403);",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.message).to.include('not authorized');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{user5_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"data\": {\n        \"attributes\": {\n            \"product\": \"Replaced Product\",\n            \"description\": \"Trying to replace with regular user token\",\n            \"status\": \"C\"\n        }\n    }\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/users/5/products/{{product_id_user5}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"5",
+						"products",
+						"{{product_id_user5}}"
+					]
+				},
+				"description": "Expected: 403 - only managers have product:replace ability"
+			},
+			"response": []
+		},
+		{
+			"name": "7. PUT /users/5/products/{id} - Manager Success (200)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Manager can replace product\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.data.attributes.product).to.equal('Manager Replaced Product');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{manager_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"data\": {\n        \"attributes\": {\n            \"product\": \"Manager Replaced Product\",\n            \"description\": \"Manager successfully replaced this product\",\n            \"status\": \"A\"\n        }\n    }\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/users/5/products/{{product_id_user5}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"5",
+						"products",
+						"{{product_id_user5}}"
+					]
+				},
+				"description": "Expected: 200 - manager token has product:replace ability"
+			},
+			"response": []
+		},
+		{
+			"name": "8. PATCH /users/5/products/{id} - Success (200)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Product updated successfully\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.data.attributes.description).to.equal('User 5 updated description');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{user5_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"data\": {\n        \"attributes\": {\n            \"description\": \"User 5 updated description\"\n        }\n    }\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/users/5/products/{{product_id_user5}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"5",
+						"products",
+						"{{product_id_user5}}"
+					]
+				},
+				"description": "Expected: 200 - user 5 can update own product"
+			},
+			"response": []
+		},
+		{
+			"name": "9. Setup - Create Product for User 6",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Product created for user 6\", function () {",
+							"    pm.response.to.have.status(201);",
+							"    var jsonData = pm.response.json();",
+							"    pm.collectionVariables.set(\"product_id_user6\", jsonData.data.id);",
+							"    pm.expect(jsonData.data.relationships.author.data.id).to.equal(\"6\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{user6_token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"data\": {\n        \"attributes\": {\n            \"product\": \"User 6 Product\",\n            \"description\": \"This belongs to user 6\",\n            \"status\": \"A\"\n        }\n    }\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/users/6/products",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"6",
+						"products"
+					]
+				},
+				"description": "Create a product owned by user 6 for testing scoped binding"
+			},
+			"response": []
+		},
+		{
+			"name": "10. DELETE /users/5/products/{user6_product} - Not Found (404)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Scoped binding returns 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{user5_token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/v1/users/5/products/{{product_id_user6}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"5",
+						"products",
+						"{{product_id_user6}}"
+					]
+				},
+				"description": "Expected: 404 - scoped binding cannot find user 6's product under user 5"
+			},
+			"response": []
+		},
+		{
+			"name": "11. DELETE /users/5/products/{id} - Success (200)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Product deleted successfully\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.message).to.include('successfully deleted');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{user5_token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/v1/users/5/products/{{product_id_user5}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"5",
+						"products",
+						"{{product_id_user5}}"
+					]
+				},
+				"description": "Expected: 200 - user 5 can delete own product"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "user5_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user6_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "manager_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "product_id_user5",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "product_id_user6",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

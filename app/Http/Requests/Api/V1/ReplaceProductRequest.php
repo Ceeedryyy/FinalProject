@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Api\V1;
 
+use Illuminate\Validation\Rule;
+
 /**
  * Validates the body of PUT /products/{product}: every field is required.
  */
@@ -18,18 +20,32 @@ class ReplaceProductRequest extends BaseProductRequest
 
     /**
      * PUT replaces the whole resource, so nothing may be missing.
+     * When under /users/{user}/products, the user_id comes from the URL.
      */
     public function rules(): array
     {
+        // For user-scoped routes, simpler validation
+        if ($this->route('user') !== null) {
+            return [
+                'data' => ['required', 'array'],
+                'data.attributes' => ['required', 'array'],
+                'data.attributes.product' => ['required', 'string'],
+                'data.attributes.description' => ['required', 'string'],
+                'data.attributes.status' => ['required', 'string', 'in:A,C,H,X'],
+            ];
+        }
+
+        // For non-scoped routes, require full relationship data
         return [
             'data' => ['required', 'array'],
-            'data.product' => ['required', 'string'],
-            'data.description' => ['required', 'string'],
-            'data.status' => ['required', 'string', 'in:A,C,H,X'],
-            'relationships' => ['required', 'array'],
-            'relationships.user' => ['required', 'array'],
-            'relationships.user.data' => ['required', 'array'],
-            'relationships.user.data.id' => ['required', 'integer', 'exists:users,id'],
+            'data.attributes' => ['required', 'array'],
+            'data.attributes.product' => ['required', 'string'],
+            'data.attributes.description' => ['required', 'string'],
+            'data.attributes.status' => ['required', 'string', 'in:A,C,H,X'],
+            'data.relationships' => ['required', 'array'],
+            'data.relationships.user' => ['required', 'array'],
+            'data.relationships.user.data' => ['required', 'array'],
+            'data.relationships.user.data.id' => ['required', 'integer', 'exists:users,id'],
         ];
     }
 }
