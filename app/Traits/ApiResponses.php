@@ -34,15 +34,28 @@ trait ApiResponses
     }
 
     /**
-     * Error response with a single message (for example "Invalid credentials").
-     * Step 25 extends this method so it cal also return a list of errors.
+     * Error response with a single message or multiple errors.
+     * Supports both simple error messages and Laravel validation errors.
      */
-    protected function error(string $message, int $statusCode): JsonResponse
+    protected function error(string|array $message, int $statusCode, array $errors = []): JsonResponse
     {
-        return response()->json([
-            'message' => $message,
+        $response = [
+            'message' => is_string($message) ? $message : 'Validation failed',
             'status' => $statusCode,
-        ], $statusCode);
+        ];
+
+        // If errors array provided, include it
+        if (!empty($errors)) {
+            $response['errors'] = $errors;
+        }
+
+        // If message is an array, treat it as errors
+        if (is_array($message)) {
+            $response['errors'] = $message;
+            $response['message'] = 'Validation failed';
+        }
+
+        return response()->json($response, $statusCode);
     }
 
     /**
