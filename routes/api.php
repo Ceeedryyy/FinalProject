@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Models\Product;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\UserProductsController;
+use App\Http\Controllers\Api\V1\UsersController;
 
 // Authentication routes (public)
 Route::prefix('v1')->group(function () {
@@ -18,6 +19,9 @@ Route::prefix('v1')->middleware('auth:api')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/refresh', [AuthController::class, 'refresh']);
     Route::get('/me', [AuthController::class, 'me']);
+
+    // User management routes (managers only)
+    Route::apiResource('users', UsersController::class);
 
     // User products routes with scoped binding
     // The scoped() ensures that products are automatically filtered by the user in the URL
