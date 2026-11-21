@@ -24,7 +24,10 @@ class UpdateProductRequest extends BaseProductRequest
      */
     public function rules(): array
     {
-        $userRelationshipRules = $this->user()->tokenCan(Abilities::UpdateProduct)
+        $user = $this->user();
+        
+        // If no user (e.g., during documentation generation), allow sometimes
+        $userRelationshipRules = (!$user || $user->tokenCan(Abilities::UpdateProduct))
             ? ['sometimes', 'integer', 'exists:users,id']
             : ['prohibited'];
 

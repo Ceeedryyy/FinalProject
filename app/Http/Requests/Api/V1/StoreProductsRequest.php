@@ -39,9 +39,10 @@ class StoreProductsRequest extends BaseProductRequest
             ];
         } else {
             // For non-scoped routes like /products
-            // Regular users (CreateOwnProduct): user_id is prohibited - will be set automatically
-            // Managers (CreateProduct): user_id is required
-            if ($user->tokenCan(Abilities::CreateProduct)) {
+            // If no user (e.g., during documentation generation), allow required
+            if (!$user) {
+                $userIdRules = ['sometimes', 'integer', 'exists:users,id'];
+            } elseif ($user->tokenCan(Abilities::CreateProduct)) {
                 // Manager - user_id required and can be any valid user
                 $userIdRules = ['required', 'integer', 'exists:users,id'];
             } else {

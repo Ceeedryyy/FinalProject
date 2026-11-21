@@ -1,0 +1,2605 @@
+name: Endpoints
+description: ''
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/register
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: true
+        example: zbailey@example.net
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'Must be at least 8 characters.'
+        required: true
+        example: '-0pBNvYgxw'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      email: zbailey@example.net
+      password: '-0pBNvYgxw'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/login
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address.'
+        required: true
+        example: gbailey@example.net
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: ''
+        required: true
+        example: '|]|{+-'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: gbailey@example.net
+      password: '|]|{+-'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/logout
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/refresh
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/me
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated","errors":[{"message":"Unauthenticated"}],"status":401}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/users
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/users
+        Lists all users (managers only).
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated","errors":[{"message":"Unauthenticated"}],"status":401}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/users
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        POST /api/v1/users
+        Creates a new user (managers only).
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: true
+        example: zbailey@example.net
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'Must be at least 8 characters.'
+        required: true
+        example: '-0pBNvYgxw'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      is_manager:
+        custom: []
+        name: is_manager
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      email: zbailey@example.net
+      password: '-0pBNvYgxw'
+      is_manager: false
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/users/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/users/{user}
+        Shows a specific user (managers only).
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated","errors":[{"message":"Unauthenticated"}],"status":401}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/v1/users/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        PATCH /api/v1/users/{user}
+        Updates a user (managers only).
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: false
+        example: zbailey@example.net
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'Must be at least 8 characters.'
+        required: false
+        example: '-0pBNvYgxw'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      is_manager:
+        custom: []
+        name: is_manager
+        description: ''
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      email: zbailey@example.net
+      password: '-0pBNvYgxw'
+      is_manager: false
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/users/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        DELETE /api/v1/users/{user}
+        Deletes a user (managers only).
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/products
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/products
+        Returns 15 products per page, transformed by ProductResource.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated","errors":[{"message":"Unauthenticated"}],"status":401}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/products
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'POST /api/v1/products'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.product:
+        custom: []
+        name: data.attributes.product
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.description:
+        custom: []
+        name: data.attributes.description
+        description: ''
+        required: true
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.status:
+        custom: []
+        name: data.attributes.status
+        description: ''
+        required: true
+        example: H
+        type: string
+        enumValues:
+          - A
+          - C
+          - H
+          - X
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          product: architecto
+          description: 'Eius et animi quos velit et.'
+          status: H
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/products/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        Get /api/v1/products/{product}
+        Returns one product. Larave; loads it from the URL (route model binding)
+        and answers 404 by itself when it does not exist
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated","errors":[{"message":"Unauthenticated"}],"status":401}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/v1/products/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        PATCH /api/v1/products/{product}
+        Updates only the fields that were sent, but only if the policy allows it.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.product:
+        custom: []
+        name: data.attributes.product
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.description:
+        custom: []
+        name: data.attributes.description
+        description: ''
+        required: false
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.status:
+        custom: []
+        name: data.attributes.status
+        description: ''
+        required: false
+        example: A
+        type: string
+        enumValues:
+          - A
+          - C
+          - H
+          - X
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          product: architecto
+          description: 'Eius et animi quos velit et.'
+          status: A
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/products/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        Delete /api/v1/products/{products}
+        Deletes the product. A missing product never reaches this method: Laravel answers 404.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/users/{user_id}/products'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/users/{user}/products
+        Lists only this user's products. All ProductFilter parameters work here too.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated","errors":[{"message":"Unauthenticated"}],"status":401}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/users/{user_id}/products'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        POST /api/v1/users/{user}/products
+        Creates a product for the user named in the URL.
+      description: 'The user_id comes from the URL, not from the request body.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.product:
+        custom: []
+        name: data.attributes.product
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.description:
+        custom: []
+        name: data.attributes.description
+        description: ''
+        required: true
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.status:
+        custom: []
+        name: data.attributes.status
+        description: ''
+        required: true
+        example: X
+        type: string
+        enumValues:
+          - A
+          - C
+          - H
+          - X
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          product: architecto
+          description: 'Eius et animi quos velit et.'
+          status: X
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/v1/users/{user_id}/products/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        PATCH /api/v1/users/{user}/products/{product}
+        Updates only the fields that were sent.
+      description: 'Scoped binding ensures the product belongs to the user in the URL.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.product:
+        custom: []
+        name: data.attributes.product
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.description:
+        custom: []
+        name: data.attributes.description
+        description: ''
+        required: false
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.status:
+        custom: []
+        name: data.attributes.status
+        description: ''
+        required: false
+        example: H
+        type: string
+        enumValues:
+          - A
+          - C
+          - H
+          - X
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          product: architecto
+          description: 'Eius et animi quos velit et.'
+          status: H
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/users/{user_id}/products/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        DELETE /api/v1/users/{user}/products/{product}
+        Deletes the product. The scoped binding returns 404 if it is not this user's product.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/products-temp
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '[{"id":1,"product":"sed dolore sit","description":"Aliquam eius culpa qui aspernatur fugiat fuga quis. Aut recusandae asperiores facilis sed incidunt aspernatur nihil. Ut sequi eum quos.","status":"X","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":2,"product":"est qui et","description":"Amet sed qui aut aut. Consectetur est pariatur qui voluptatum ducimus tempora. Vitae qui recusandae et ut earum quasi nostrum.","status":"H","user_id":3,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":3,"product":"ab quaerat iure","description":"Commodi voluptatem maxime totam voluptas non quisquam. Molestiae quisquam qui natus consequatur molestias exercitationem maiores. Molestiae consequatur unde officia deleniti.","status":"X","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":4,"product":"voluptatem natus corporis","description":"Odio dolorum fugit pariatur quaerat quam. Quia repellendus molestiae quaerat voluptatibus minus. Sunt est dolorem non commodi beatae maiores non. Aut vel voluptas tenetur quo ipsam.","status":"H","user_id":8,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":5,"product":"iure quae voluptatem","description":"Inventore doloribus eius perferendis iusto. Ullam velit assumenda adipisci nemo sint ut. Dolorem eos amet et vel sed molestiae.","status":"C","user_id":9,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":6,"product":"eius illo praesentium","description":"Ea harum in eaque et accusamus officia. Beatae praesentium libero modi. Rem eaque architecto maxime perferendis quia culpa. A quam quia magni sunt qui omnis dolorem.","status":"C","user_id":7,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":7,"product":"suscipit aut voluptatem","description":"Aut tempora maxime doloribus aliquid praesentium. At sint est cupiditate quasi ut aut.","status":"C","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":8,"product":"tenetur sit et","description":"Est rem nesciunt aut quaerat a totam. Porro qui quae consequatur eos. Laboriosam sunt nihil aperiam qui libero natus nemo. Aut ipsa sequi laudantium est velit.","status":"H","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":9,"product":"in sed qui","description":"Velit sint qui cumque soluta. Qui aperiam molestias quia blanditiis iste qui cupiditate et. Itaque est eos velit voluptas placeat laudantium saepe. Quis voluptatem aspernatur officiis itaque adipisci esse. Dignissimos vero nihil doloribus voluptatem accusamus rem iusto alias.","status":"X","user_id":5,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":10,"product":"quisquam placeat mollitia","description":"Sit et autem voluptas deleniti nihil voluptas quam. Fugit repellendus consequatur veniam suscipit qui est. Cum error quam qui porro sint.","status":"C","user_id":11,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":11,"product":"exercitationem animi nesciunt","description":"Eum hic qui impedit quae ullam voluptatum facere rerum. Quibusdam accusantium omnis sed molestiae. Illum vitae repellat fugiat culpa laborum.","status":"H","user_id":8,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":12,"product":"iste perferendis non","description":"Cupiditate excepturi dolor qui dolorem qui. Sequi enim error ut libero nihil. Beatae itaque ipsam repudiandae. Quia molestiae eos quod sit reprehenderit qui enim.","status":"C","user_id":8,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":13,"product":"veritatis eos repudiandae","description":"Quidem culpa quos ex. Voluptas in voluptas doloremque a.","status":"C","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":14,"product":"autem voluptatem ipsam","description":"Odio impedit sit molestiae sed animi asperiores. Possimus porro nobis in ipsam corporis fugiat accusantium. Natus delectus eveniet tenetur perspiciatis. Est pariatur eum in repellat vitae nostrum commodi.","status":"H","user_id":8,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":15,"product":"culpa quia error","description":"Maxime qui ratione consequatur voluptatibus. Id iste eos non perferendis voluptatibus enim. Quia consequatur reprehenderit non velit iste. Consectetur minus itaque voluptas modi.","status":"X","user_id":10,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":16,"product":"maiores voluptatem ducimus","description":"Cumque reiciendis incidunt magnam consectetur culpa ipsum dolor. Sint aliquam in optio voluptatem libero esse. Vel facilis expedita incidunt corporis repudiandae quae autem.","status":"X","user_id":8,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":17,"product":"vitae incidunt iure","description":"Sit ea non vitae eum consectetur odit. Et voluptates ullam quia omnis dolorem sit explicabo. Ipsum ipsum officiis et quae commodi voluptatem et. Omnis voluptatum veniam delectus assumenda incidunt eius.","status":"H","user_id":9,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":18,"product":"non quo et","description":"Quia accusantium molestias ipsam veniam eum dolore ea. Magni porro nesciunt voluptatem esse ad corrupti consectetur voluptatem.","status":"A","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":19,"product":"aut eos perspiciatis","description":"Voluptatum sint voluptate ut. Velit quisquam eius aut nam amet. Qui qui rerum reiciendis non enim aut neque.","status":"A","user_id":5,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":20,"product":"quas ut magnam","description":"Minus laborum adipisci non laudantium aut eius. Quod praesentium ut eos earum perspiciatis dolorem quo. Sit deleniti odit et est voluptatibus dolor facilis dolores. Quis fugiat sed omnis vel qui quia sed.","status":"A","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":21,"product":"quia qui tempora","description":"Molestias autem sequi voluptatem autem. Tempore ut aut aliquid similique quasi reprehenderit neque. Ut et suscipit earum cupiditate maxime aliquam. Voluptatibus tempora praesentium qui molestiae ipsam earum voluptas illum.","status":"H","user_id":5,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":22,"product":"pariatur dicta dicta","description":"Ea qui iusto consequatur repellat quo enim. Neque illum dolores veniam quae explicabo sint. Voluptatem odio atque blanditiis repellat.","status":"A","user_id":5,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":23,"product":"autem est eos","description":"Explicabo ut numquam vero sequi expedita temporibus itaque recusandae. Voluptas ea illo repellendus a cumque inventore explicabo. Sed voluptas odit adipisci omnis. Nihil natus quaerat voluptatem eos quos.","status":"X","user_id":3,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":24,"product":"maxime nisi ab","description":"Veritatis aut blanditiis quod. Qui voluptatem incidunt aspernatur ut quaerat. Sequi quia repellendus nostrum nobis nihil corrupti suscipit. Quidem tempore rerum quae nobis est quia placeat.","status":"A","user_id":10,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":25,"product":"enim vel ut","description":"Corrupti dolorem saepe magnam. Placeat deleniti tenetur voluptatem omnis. Nihil voluptas delectus omnis quam voluptatibus asperiores rerum. Adipisci eos saepe aliquid impedit.","status":"H","user_id":6,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":26,"product":"error minus doloremque","description":"In earum possimus eligendi. Est eius eos qui esse suscipit. Possimus consequatur ipsa doloremque omnis odio sapiente.","status":"H","user_id":9,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":27,"product":"rerum commodi eius","description":"Ducimus ea quaerat molestias reprehenderit. Voluptatem assumenda nulla est incidunt. Quisquam iure at ab et excepturi dolores.","status":"X","user_id":9,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":28,"product":"repellat in beatae","description":"Necessitatibus iure iure distinctio voluptates. Nemo placeat consequuntur aut harum optio aliquam quis. Molestiae ipsa quia aut aut quos.","status":"X","user_id":2,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":29,"product":"eaque doloribus est","description":"Quidem sint hic sunt facere. Dolores odio iusto qui saepe quod omnis. Non ipsa vel ipsum deleniti quasi odio.","status":"H","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":30,"product":"alias dolore accusantium","description":"Quam sit accusamus excepturi ut delectus earum amet. Nihil aspernatur numquam aut est qui est. Suscipit cumque ipsa doloribus nesciunt. Distinctio cum atque quis dolores.","status":"C","user_id":7,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":31,"product":"illo sit eligendi","description":"Blanditiis placeat consequatur modi ipsum dolorum iusto alias. Doloribus illo enim consequatur sed beatae sit. Quis aut tempore totam qui voluptates labore fugiat et.","status":"X","user_id":6,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":32,"product":"quia iusto rerum","description":"Nobis et voluptatem odit error itaque et consequatur. Voluptas excepturi sed rerum aut amet mollitia ut. Mollitia debitis quibusdam tempora accusantium ipsum amet debitis ut. Aspernatur accusamus quia magnam odio possimus.","status":"X","user_id":8,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":33,"product":"et esse doloremque","description":"Modi aperiam et et dolor magni suscipit. Omnis blanditiis enim at praesentium.","status":"X","user_id":9,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":34,"product":"sequi est minus","description":"Qui suscipit aliquam sed voluptatum et ut. Distinctio rerum laudantium rerum ipsa sed assumenda. Qui vel molestias vero eos enim.","status":"H","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":35,"product":"dolorem placeat aut","description":"Magni neque error sunt et magnam et. Voluptatem possimus qui possimus aspernatur consequuntur est qui.","status":"C","user_id":6,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":36,"product":"excepturi perspiciatis dolorum","description":"Alias velit fugiat explicabo unde ipsa consequatur. Inventore corrupti sed rerum provident omnis ut natus. Natus eum quia iusto quisquam.","status":"C","user_id":11,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":37,"product":"ex nisi minima","description":"Delectus aspernatur exercitationem consequuntur aut nesciunt sapiente. Id ut dolor a voluptatum itaque incidunt rerum. Natus autem culpa eos. Eaque excepturi voluptatum vel distinctio fuga.","status":"H","user_id":3,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":38,"product":"voluptatum quae ut","description":"Aut saepe sint possimus et ratione fugiat dolores omnis. Ut debitis voluptatem occaecati. Dolorum nostrum totam provident molestiae quidem. Et sapiente asperiores sit sapiente voluptas.","status":"X","user_id":10,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":39,"product":"vel autem soluta","description":"Harum eum autem modi omnis atque ut. Eaque quidem enim minus sed dolores aut vel. Blanditiis quia atque aliquam blanditiis enim.","status":"X","user_id":7,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":40,"product":"qui quasi optio","description":"Qui libero est qui eveniet dolores excepturi quos ipsam. Atque nihil aut possimus velit sed. Modi molestias est ipsam quia voluptatem deserunt ut sed. Accusantium et velit quo sint nulla aut qui.","status":"H","user_id":8,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":41,"product":"est tempora quis","description":"Quas aperiam et labore velit optio nulla qui. Recusandae culpa nihil laudantium nobis rerum tenetur.","status":"A","user_id":11,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":42,"product":"qui consequatur molestiae","description":"Iusto qui quia dolorem. Ea omnis officia repudiandae odit sunt perspiciatis tempore. Magni corrupti animi aliquam error voluptate illum perspiciatis doloribus. Qui repudiandae nesciunt maxime tempore quo.","status":"A","user_id":6,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":43,"product":"aut quas ab","description":"Sed molestiae odit non quia. Et aut molestias debitis doloribus adipisci. Occaecati at velit explicabo nobis quae voluptas sint.","status":"A","user_id":2,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":44,"product":"cumque amet sint","description":"Commodi reprehenderit aut molestiae ut et sequi cum. Ut ullam laborum consequatur. Et alias pariatur occaecati est natus. Quod soluta iste fugit ipsum. Labore sit dolorem debitis adipisci qui praesentium itaque.","status":"C","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":45,"product":"molestiae voluptates aut","description":"Rerum voluptatem fugiat amet ut. Magnam ex et nulla a quas aut. Dolor perspiciatis eius asperiores voluptas laborum est porro.","status":"C","user_id":11,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":46,"product":"repudiandae recusandae praesentium","description":"Unde recusandae sit vel natus ipsum illo eum. Enim a qui aut eius nesciunt cumque et id. Atque mollitia similique rerum ut rerum minus.","status":"X","user_id":9,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":47,"product":"nemo possimus dolorem","description":"Alias quia tenetur aperiam autem. Sed eum at beatae quo architecto odit. Dolores tempora atque ipsum rem ipsam alias incidunt recusandae. Aliquam ea est corporis laudantium cumque consequatur. Maxime deserunt aut saepe hic a vero veritatis.","status":"H","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":48,"product":"blanditiis quam quia","description":"Consequatur dignissimos vitae est labore veritatis. Consequatur nam rerum rerum aspernatur dicta maxime ut. Nisi facere laborum et repudiandae exercitationem. Voluptas reiciendis qui labore in.","status":"C","user_id":10,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":49,"product":"dolorum sunt veniam","description":"Repudiandae eos nihil odit deserunt modi. Eos vel ex atque amet veniam ut quibusdam.","status":"C","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":50,"product":"assumenda reiciendis nemo","description":"Quibusdam atque et molestiae voluptatem sit ipsa officia ipsam. Eum veritatis iste optio vero voluptatum. Id adipisci qui aliquam et et saepe. Provident corporis quaerat iure excepturi placeat quod.","status":"X","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":51,"product":"est iste et","description":"Nisi similique voluptatum nemo deserunt ipsam. Et et quaerat dolorem velit sit sapiente quae. Et in ut tempore eos.","status":"C","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":52,"product":"quo quia ut","description":"Blanditiis dignissimos nulla repellendus dicta harum. Deleniti soluta tenetur consequatur dolores. Inventore et id illum. Et minima ducimus velit. Quia et veniam aut autem.","status":"C","user_id":6,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":53,"product":"debitis natus ad","description":"Nam ex qui corporis deleniti itaque quod. Voluptatem sunt consectetur nesciunt enim et. Consequatur quia inventore deserunt facilis ipsa voluptatem.","status":"C","user_id":9,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":54,"product":"eum harum sed","description":"Nihil pariatur aliquid laboriosam sequi qui sint porro. Consequatur consequatur et et dolore libero ullam consequatur. Id rem vitae voluptas consequatur cumque necessitatibus. Quia totam reiciendis est sit.","status":"C","user_id":8,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":55,"product":"sed qui aspernatur","description":"Ex tempora quis esse. Qui atque est optio et nihil alias voluptas consequatur. Beatae magni sapiente ad necessitatibus et.","status":"H","user_id":2,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":56,"product":"qui magni accusantium","description":"Expedita minima facilis iusto voluptas. Laborum rem assumenda voluptatem dicta tempora laudantium. Vero saepe perferendis ut est molestiae doloribus corrupti.","status":"H","user_id":6,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":57,"product":"distinctio qui rem","description":"Aut cumque et sit ut dignissimos. Sint possimus quos facere accusamus accusantium corporis vero dolorem. Ut ullam quis qui. Explicabo iure rerum doloribus tenetur illo eum sed.","status":"A","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":58,"product":"dolore rerum deleniti","description":"Nihil vitae impedit dolore voluptate. Voluptas enim delectus deleniti natus exercitationem impedit aut. Velit accusantium quisquam iure labore ut. Nostrum dolores rerum temporibus beatae tempora sit optio qui.","status":"A","user_id":3,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":59,"product":"ut consectetur quam","description":"Enim unde et dolores itaque cupiditate enim ut. Incidunt facilis labore officia delectus velit. Porro optio cumque aspernatur. Nihil sit quis atque. Fugiat velit ut ad rerum.","status":"A","user_id":10,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":60,"product":"temporibus omnis et","description":"Asperiores vero iure eum facere est animi. Nam cum est sequi sit beatae. Laborum aut voluptatem amet voluptatem earum.","status":"X","user_id":7,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":61,"product":"eius autem porro","description":"Incidunt eos vitae natus quae velit consequatur. Non excepturi nostrum asperiores blanditiis repellendus facilis aliquam. Consequatur et debitis hic voluptas corporis consequuntur.","status":"H","user_id":6,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":62,"product":"quia qui natus","description":"Quod odit dolorem est. Minus id quaerat dolorum facere.","status":"H","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":63,"product":"magni atque totam","description":"Optio accusamus odit et nisi et dolores. Ut eos magni sint. Necessitatibus consequatur rerum tempore laudantium fugit temporibus ab. Magni aut sed nulla quisquam corporis porro adipisci.","status":"X","user_id":1,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":64,"product":"et asperiores perferendis","description":"Quos odio asperiores qui molestiae. Sint sunt reprehenderit totam optio non. Sint dolorem odit sint perferendis voluptas. Architecto ipsum aliquid inventore nam. Quo porro accusamus esse consequuntur sit excepturi.","status":"C","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":65,"product":"et enim eligendi","description":"Autem perferendis assumenda nulla saepe maiores ea consequuntur. Officia vero repudiandae reiciendis voluptatibus consequatur omnis. Perferendis eaque asperiores voluptas dolores et hic. Nesciunt quaerat eligendi qui quis accusantium repudiandae sed sint.","status":"H","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":66,"product":"praesentium veniam culpa","description":"Dignissimos ab voluptas aut nam ea non. Culpa nemo rerum eligendi consequatur. Et aut temporibus ea maxime ipsam sint et.","status":"X","user_id":10,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":67,"product":"aliquam minima magnam","description":"Ex suscipit eligendi molestiae molestias. Sit accusantium nisi id voluptatem. Enim qui doloribus sed nam sint quia. Beatae odio rerum delectus non sunt.","status":"H","user_id":2,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":68,"product":"amet sint dolore","description":"Iure rerum nemo velit. Deserunt et et et rerum est. Aut consequatur sed rerum omnis ut.","status":"H","user_id":2,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":69,"product":"est earum quia","description":"Cumque omnis ea praesentium aliquam ut. Iste inventore animi voluptatem fugit repellendus. Ipsam fugit quia cum dolorum assumenda. Qui cum commodi sint in.","status":"H","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":70,"product":"veritatis ut earum","description":"Perspiciatis magni autem libero et illum. Qui voluptatum reiciendis velit harum quod illum. Ab laborum nihil commodi nihil.","status":"X","user_id":2,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":71,"product":"in laudantium commodi","description":"Id cumque odit occaecati reprehenderit et perspiciatis accusantium. Quasi sint id esse delectus. Eos id rem culpa eos doloremque. Non explicabo aperiam autem voluptate ad recusandae.","status":"A","user_id":11,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":72,"product":"voluptatum velit quam","description":"Voluptas labore nobis ut dolorem. Omnis voluptate inventore quia quae veritatis. Molestias aspernatur occaecati consequatur sit repudiandae. Molestiae quia earum quidem qui vitae optio deserunt.","status":"C","user_id":9,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":73,"product":"ea laborum sit","description":"Rem beatae quo quod officiis. Deserunt rem possimus corrupti.","status":"C","user_id":10,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":74,"product":"sit tenetur qui","description":"Est voluptatum occaecati suscipit et excepturi accusamus. Eaque repellat ea eligendi non quidem. Qui autem dolorem vel possimus necessitatibus et laboriosam.","status":"H","user_id":4,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":75,"product":"inventore assumenda nobis","description":"Voluptas ut atque quia cum ullam facere. Expedita quo aut rerum rerum reprehenderit harum libero.","status":"A","user_id":7,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":76,"product":"qui dicta exercitationem","description":"Aut est ut possimus reprehenderit possimus voluptatem. Non neque voluptate reprehenderit. Ut et velit iste.","status":"H","user_id":2,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":77,"product":"dolorem ea suscipit","description":"Vero quo voluptas occaecati quo placeat. Ea fugiat officiis exercitationem aperiam ullam quidem voluptatibus. Quis et aut dolores vel et.","status":"A","user_id":5,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":78,"product":"quia nesciunt ea","description":"Dicta molestiae expedita magni quibusdam magni est occaecati. Aut voluptatum in porro eos libero. Amet aut corporis autem temporibus distinctio sit. Enim placeat quidem et et magni laborum.","status":"A","user_id":9,"created_at":"2026-11-21T02:09:06.000000Z","updated_at":"2026-11-21T02:09:06.000000Z"},{"id":79,"product":"omnis distinctio autem","description":"Non sed velit qui aliquam minima repellendus amet. Perspiciatis dolores iure consectetur. Rem qui et consequatur ut esse impedit. Magnam qui dolorem iure eum incidunt ea.","status":"X","user_id":2,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":80,"product":"atque exercitationem quam","description":"Quibusdam modi rerum in voluptatum. Et qui rem est est aliquid aut.","status":"C","user_id":1,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":81,"product":"aliquam qui aut","description":"Qui aut dolores voluptatibus quia beatae nisi quis. Aut odit sapiente dolor inventore optio ullam hic tenetur. Eaque labore autem et impedit. Veritatis ad saepe recusandae et dolorem sed odio. Quas accusantium cum nobis.","status":"X","user_id":7,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":82,"product":"odit rem vel","description":"Culpa ea accusantium nam et dignissimos est. Suscipit minima sit minus ipsa omnis voluptatem quisquam. Sit velit ut rerum est dignissimos blanditiis facere placeat.","status":"H","user_id":3,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":83,"product":"inventore porro porro","description":"Debitis laudantium minus aperiam provident. Autem suscipit recusandae enim aut libero minus voluptatibus. Impedit quidem ut et earum explicabo. Id aliquid sed iusto quidem quia.","status":"C","user_id":4,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":84,"product":"dolore ad rerum","description":"Quis eos cumque eius. Facere quis et aliquid eius iure. Consectetur sit consequuntur sit recusandae est odit assumenda vel. Alias qui ut molestiae totam et.","status":"H","user_id":2,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":85,"product":"non sunt modi","description":"Sint facilis optio et suscipit odit doloremque. Vel rerum perferendis ex fugiat odit. Veritatis eveniet voluptatum aliquam ab consectetur totam ipsam ut.","status":"C","user_id":8,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":86,"product":"quia maiores facilis","description":"Est facere laudantium optio tenetur in. Suscipit maiores in consectetur sit qui rem delectus. In voluptas sunt reiciendis et atque.","status":"H","user_id":9,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":87,"product":"minima qui doloribus","description":"Consequatur expedita dolorum ut id odit. Ullam aliquid consequatur ea exercitationem. Voluptatibus rerum ipsum et eveniet.","status":"A","user_id":7,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":88,"product":"dolor molestiae error","description":"Porro inventore quis optio repellat accusamus culpa quos similique. Beatae repellat eveniet at in est necessitatibus quos. Non ut similique a ab.","status":"H","user_id":6,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":89,"product":"ad dolores officiis","description":"Ut et expedita hic voluptate magnam voluptatem sed culpa. Quas fuga veritatis sunt. Dolores vel sit consequuntur ducimus aperiam eum a. Quibusdam aut qui sit praesentium eaque unde.","status":"A","user_id":2,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":90,"product":"totam fugiat qui","description":"Qui vero aut aut maiores tempora velit. Fuga ullam voluptas dolor sit et facere cumque. Quasi porro officia sapiente ut. Aliquid enim sint eaque quia.","status":"C","user_id":6,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":91,"product":"qui vel nostrum","description":"Ad rerum quasi pariatur cupiditate. A voluptatem consectetur et expedita. In recusandae enim sit atque consequatur et. Eum eum accusantium quia nam fugiat.","status":"C","user_id":2,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":92,"product":"molestiae repudiandae voluptas","description":"Officiis at cumque optio atque magnam perspiciatis praesentium. Sunt ut non repellat eaque. Eaque sunt magni incidunt magni.","status":"X","user_id":11,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":93,"product":"pariatur assumenda neque","description":"Qui illum et libero tempora inventore totam illum. Labore non expedita provident exercitationem. Incidunt a totam eveniet saepe tempore dolorem nisi. Alias ipsum exercitationem consequatur asperiores. Quo et iusto ab ex aliquam autem veritatis id.","status":"C","user_id":4,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":94,"product":"consequatur et non","description":"Nemo molestiae maxime fuga odit. Officiis sunt aut officiis ducimus aliquam reiciendis. Beatae quia veniam excepturi voluptatem dignissimos quis vitae. Explicabo consequatur maiores odio quos.","status":"A","user_id":5,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":95,"product":"repellendus natus quasi","description":"Aperiam qui voluptatem velit qui. Porro voluptatem voluptate voluptatem eum suscipit.","status":"X","user_id":7,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":96,"product":"quo sit molestiae","description":"Quidem maxime pariatur doloribus molestias quo placeat. Nihil assumenda consequuntur maxime nihil. Molestiae itaque itaque sed enim perspiciatis magni id. Temporibus officia tempore voluptatem est.","status":"H","user_id":3,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":97,"product":"et ad aliquid","description":"Nostrum optio excepturi aut iusto porro aut eum ipsam. Maiores nulla magni ducimus quisquam. Quis deserunt perspiciatis sed cum inventore. Autem accusamus voluptates adipisci ratione consequatur.","status":"C","user_id":5,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":98,"product":"praesentium eaque enim","description":"Vitae nihil sed impedit laudantium voluptatum vel quia. Voluptatum veniam aut qui. Illum et et non velit et voluptas ut impedit.","status":"X","user_id":9,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":99,"product":"quos explicabo fugit","description":"Dolores quis atque consequatur iste dolore possimus non. Autem quam voluptate adipisci et sit error quia. Consequatur dicta in deserunt sequi ipsum. Fuga rerum tempora nemo consequatur ratione.","status":"H","user_id":1,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":100,"product":"dolorum officiis voluptatem","description":"Impedit aut sed pariatur dolores debitis. Corporis ipsum sit iste laborum. Autem sit aut esse saepe quidem aliquid harum.","status":"C","user_id":6,"created_at":"2026-11-21T02:09:07.000000Z","updated_at":"2026-11-21T02:09:07.000000Z"},{"id":102,"product":"User 6 Product","description":"This belongs to user 6","status":"A","user_id":6,"created_at":"2026-11-21T02:15:43.000000Z","updated_at":"2026-11-21T02:15:43.000000Z"},{"id":104,"product":"Test Product","description":"Description","status":"A","user_id":6,"created_at":"2026-11-21T02:17:59.000000Z","updated_at":"2026-11-21T02:17:59.000000Z"},{"id":105,"product":"User 5 Product","description":"Created by user 5","status":"A","user_id":6,"created_at":"2026-11-21T02:42:40.000000Z","updated_at":"2026-11-21T02:42:41.000000Z"}]'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/register
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: b
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: true
+        example: zbailey@example.net
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'Must be at least 8 characters.'
+        required: true
+        example: '-0pBNvYgxw'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: b
+      email: zbailey@example.net
+      password: '-0pBNvYgxw'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/login
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address.'
+        required: true
+        example: gbailey@example.net
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: ''
+        required: true
+        example: '|]|{+-'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: gbailey@example.net
+      password: '|]|{+-'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/logout
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/auth/me
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated","errors":[{"message":"Unauthenticated"}],"status":401}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/refresh
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/v1/products/{product_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        PUT /api/v1/products/{product}
+        Replaces the whole product: every field must be sent.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      product_id:
+        custom: []
+        name: product_id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      product_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.product:
+        custom: []
+        name: data.attributes.product
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.description:
+        custom: []
+        name: data.attributes.description
+        description: ''
+        required: true
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.status:
+        custom: []
+        name: data.attributes.status
+        description: ''
+        required: true
+        example: H
+        type: string
+        enumValues:
+          - A
+          - C
+          - H
+          - X
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          product: architecto
+          description: 'Eius et animi quos velit et.'
+          status: H
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/products/{product_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        PATCH /api/v1/products/{product}
+        Updates only the fields that were sent, but only if the policy allows it.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      product_id:
+        custom: []
+        name: product_id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      product_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.product:
+        custom: []
+        name: data.attributes.product
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.description:
+        custom: []
+        name: data.attributes.description
+        description: ''
+        required: false
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.status:
+        custom: []
+        name: data.attributes.status
+        description: ''
+        required: false
+        example: X
+        type: string
+        enumValues:
+          - A
+          - C
+          - H
+          - X
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          product: architecto
+          description: 'Eius et animi quos velit et.'
+          status: X
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/authors
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/authors
+        Lists only users who own at least one product, 15 per page.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated","errors":[{"message":"Unauthenticated"}],"status":401}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/authors/{id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        GET /api/v1/authors/{author}
+        Returns one author (route model binding loads the User).
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the author.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated","errors":[{"message":"Unauthenticated"}],"status":401}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/v1/users/{user_id}/products/{product_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        PUT /api/v1/users/{user}/products/{product}
+        Replaces the whole product (managers only).
+      description: 'Scoped binding ensures the product belongs to the user in the URL.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      product_id:
+        custom: []
+        name: product_id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+      product_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.product:
+        custom: []
+        name: data.attributes.product
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.description:
+        custom: []
+        name: data.attributes.description
+        description: ''
+        required: true
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.status:
+        custom: []
+        name: data.attributes.status
+        description: ''
+        required: true
+        example: C
+        type: string
+        enumValues:
+          - A
+          - C
+          - H
+          - X
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          product: architecto
+          description: 'Eius et animi quos velit et.'
+          status: C
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/users/{user_id}/products/{product_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        PATCH /api/v1/users/{user}/products/{product}
+        Updates only the fields that were sent.
+      description: 'Scoped binding ensures the product belongs to the user in the URL.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      product_id:
+        custom: []
+        name: product_id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+      product_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.product:
+        custom: []
+        name: data.attributes.product
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.description:
+        custom: []
+        name: data.attributes.description
+        description: ''
+        required: false
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.status:
+        custom: []
+        name: data.attributes.status
+        description: ''
+        required: false
+        example: H
+        type: string
+        enumValues:
+          - A
+          - C
+          - H
+          - X
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: false
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          product: architecto
+          description: 'Eius et animi quos velit et.'
+          status: H
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/users/{user_id}/products/{product_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        PUT /api/v1/users/{user}/products/{product}
+        Replaces the whole product (managers only).
+      description: 'Scoped binding ensures the product belongs to the user in the URL.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      product_id:
+        custom: []
+        name: product_id
+        description: 'The ID of the product.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+      product_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.product:
+        custom: []
+        name: data.attributes.product
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.description:
+        custom: []
+        name: data.attributes.description
+        description: ''
+        required: true
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.status:
+        custom: []
+        name: data.attributes.status
+        description: ''
+        required: true
+        example: X
+        type: string
+        enumValues:
+          - A
+          - C
+          - H
+          - X
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          product: architecto
+          description: 'Eius et animi quos velit et.'
+          status: X
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
