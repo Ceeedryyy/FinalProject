@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Models\Product;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\UserProductsController;
 use App\Http\Controllers\Api\V1\UsersController;
 
@@ -23,6 +24,9 @@ Route::prefix('v1')->middleware('auth:api')->group(function () {
     // User management routes (managers only)
     Route::apiResource('users', UsersController::class);
 
+    // Product routes (non-user-scoped)
+    Route::apiResource('products', ProductController::class);
+
     // User products routes with scoped binding
     // The scoped() ensures that products are automatically filtered by the user in the URL
     Route::scopeBindings()->group(function () {
@@ -31,6 +35,6 @@ Route::prefix('v1')->middleware('auth:api')->group(function () {
 });
 
 // TEMPORARY: delete later. Returns every product so we can see the seeded data.
-Route::get('/products', function () {
+Route::get('/products-temp', function () {
     return Product::all();
 });

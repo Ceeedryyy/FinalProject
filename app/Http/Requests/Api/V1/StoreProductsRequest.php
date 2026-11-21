@@ -29,6 +29,7 @@ class StoreProductsRequest extends BaseProductRequest
         $userIdAttribute = 'data.relationships.user.data.id';
         $routeUser = $this->route('user');
 
+        // For user-scoped routes like /users/{user}/products
         if ($routeUser !== null) {
             $userIdRules = [
                 'sometimes',
@@ -37,12 +38,15 @@ class StoreProductsRequest extends BaseProductRequest
                 Rule::in([$routeUser->getKey()]),
             ];
         } else {
-            $userIdRules = ['required', 'integer', 'exists:users,id'];
-
-            if ($user->tokenCan(Abilities::CreateOwnProduct)) {
-                $userIdRules[] = 'size:'.$user->getKey();
+            // For non-scoped routes like /products
+            // Regular users (CreateOwnProduct): user_id is prohibited - will be set automatically
+            // Managers (CreateProduct): user_id is required
+            if ($user->tokenCan(Abilities::CreateProduct)) {
+                // Manager - user_id required and can be any valid user
+                $userIdRules = ['required', 'integer', 'exists:users,id'];
             } else {
-                $userIdRules[] = Rule::in([$user->getKey()]);
+                // Regular user - user_id prohibited, will be set to authenticated user
+                $userIdRules = ['prohibited'];
             }
         }
 
@@ -65,6 +69,7 @@ class StoreProductsRequest extends BaseProductRequest
                 $routeUser = $this->route('user');
                 $authenticatedUser = $this->user();
 
+                // Only for user-scoped routes
                 if (
                     $routeUser !== null
                     && $authenticatedUser->tokenCan(Abilities::CreateOwnProduct)
